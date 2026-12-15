@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Itens</title>
+</head>
+<body>
+    <h2>Controle de Itens</h2>
+    <script>
+        const itens = [];
+
+function menu() {
+  const op = prompt(
+    "01 -> Adicionar Item\n" +
+    "02 -> Mostrar Itens\n" +
+    "03 -> Atualizar Item\n" +
+    "04 -> Remover Item\n" +
+    "05 -> Sair\n\n" +
+    "Digite a opção desejada:"
+  );
+
+  // Se clicar em Cancelar ou digitar 05/5, encerra sem travar
+  if (op === null || op === "05" || op === "5") {
+    alert("Saindo...");
+    return;
+  }
+
+  if (op === "01" || op === "1") {
+    const valor = prompt("Novo item:");
+    if (valor) {
+      itens.push(valor);
+      alert("Item adicionado com sucesso!");
+    }
+  } else if (op === "02" || op === "2") {
+    if (itens.length === 0) {
+      alert("A lista está vazia.");
+    } else {
+      const tipo = prompt("Mostrar itens [T]odos ou [E]specífico:");
+      if (tipo && tipo.toUpperCase() === "T") {
+        alert("Itens: " + itens.join(", "));
+      } else {
+        const i = Number(prompt("Índice (0 a " + (itens.length - 1) + "):"));
+        if (i >= 0 && i < itens.length) {
+          alert("Item: " + itens[i]);
+        } else {
+          alert("Índice inválido!");
+        }
+      }
+    }
+  } else if (op === "03" || op === "3") {
+    if (itens.length === 0) {
+      alert("A lista está vazia.");
+    } else {
+      alert("Itens atuais: " + itens.join(", "));
+      const i = Number(prompt("Índice para atualizar (0 a " + (itens.length - 1) + "):"));
+      if (i >= 0 && i < itens.length) {
+        const valor = prompt("Novo valor:");
+        if (valor) {
+          itens[i] = valor;
+          alert("Item atualizado com sucesso!");
+        }
+      } else {
+        alert("Índice inválido!");
+      }
+    }
+  } else if (op === "04" || op === "4") {
+    if (itens.length === 0) {
+      alert("A lista está vazia.");
+    } else {
+      const rem = prompt("1 - Primeiro | 2 - Último | 3 - Específico");
+      if (rem === "1") {
+        itens.shift();
+        alert("Primeiro removido!");
+      } else if (rem === "2") {
+        itens.pop();
+        alert("Último removido!");
+      } else if (rem === "3") {
+        const i = Number(prompt("Índice (0 a " + (itens.length - 1) + "):"));
+        if (i >= 0 && i < itens.length) {
+          itens.splice(i, 1);
+          alert("Item removido!");
+        } else {
+          alert("Índice inválido!");
+        }
+      }
+    }
+  } else {
+    alert("Opção inválida!");
+  }
+
+  menu();
+}
+
+menu();
+    </script>
+</body>
+</html>
